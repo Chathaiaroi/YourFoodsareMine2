@@ -4,7 +4,7 @@ public class ReturnState : HumanState
 {
     public void Enter(Human human)
     {
-        human.SetColor(Color.yellow);
+        //human.SetColor(Color.yellow);
     }
 
     public void Update(Human human)

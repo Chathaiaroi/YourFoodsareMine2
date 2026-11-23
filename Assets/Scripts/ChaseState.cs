@@ -7,7 +7,7 @@ public class ChaseState : HumanState
     public void Enter(Human human)
     {
         lostTimer = 0f;
-        human.SetColor(Color.red);
+      /*  human.SetColor(Color.red)*/;
     }
 
     public void Update(Human human)

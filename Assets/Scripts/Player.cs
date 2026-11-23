@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
@@ -18,6 +19,8 @@ public class Player : MonoBehaviour
 
     [Header("Interact")]
     [SerializeField] private float interactRange = 2f;
+    [SerializeField] private float interactHeight = 0.4f;
+    [SerializeField] private float interactRadius = 0.3f;
     [SerializeField] private LayerMask interactableLayer;
 
     [Header("Camera")]
@@ -38,7 +41,7 @@ public class Player : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        //animator = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
         stamina.Init();
     }
 
@@ -114,8 +117,9 @@ public class Player : MonoBehaviour
 
 
         Debug.Log("E pressed");
+        Vector3 origin = transform.position + Vector3.up * interactHeight;
         RaycastHit hit;
-        if (Physics.SphereCast(transform.position, 0.4f, transform.forward, out hit, interactRange, interactableLayer))
+        if (Physics.SphereCast(origin, interactRadius , transform.forward, out hit, interactRange, interactableLayer))
         {
             Debug.Log("Ray hit: " + hit.collider.name);
             FoodItem food = hit.collider.GetComponent<FoodItem>();
@@ -152,8 +156,10 @@ public class Player : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        Vector3 origin = transform.position + Vector3.up * interactHeight;
         Gizmos.color = Color.yellow;
-        Gizmos.DrawRay(transform.position, transform.forward * interactRange);
+        Gizmos.DrawRay(origin, transform.forward * interactRange);
+        Gizmos.DrawWireSphere(origin, interactRadius);
     }
 }
 

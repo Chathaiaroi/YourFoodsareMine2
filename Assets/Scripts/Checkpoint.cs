@@ -4,8 +4,8 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class Checkpoint : MonoBehaviour
 {
-    [SerializeField] private Color lockedColor = Color.red;
-    [SerializeField] private Color unlockedColor = Color.green;
+    //[SerializeField] private Color lockedColor = Color.red;
+    //[SerializeField] private Color unlockedColor = Color.green;
 
     private Renderer rend;
     private bool unlocked;
@@ -25,13 +25,13 @@ public class Checkpoint : MonoBehaviour
     public void Lock()
     {
         unlocked = false;
-        SetColor(lockedColor);
+        //SetColor(lockedColor);
     }
 
     public void Unlock()
     {
         unlocked = true;
-        SetColor(unlockedColor);
+        //SetColor(unlockedColor);
         Debug.Log("Checkpoint unlocked!");
     }
 
