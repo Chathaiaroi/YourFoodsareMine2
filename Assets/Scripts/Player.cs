@@ -85,8 +85,7 @@ public class Player : MonoBehaviour
         controller.Move(moveDirection * speed * Time.deltaTime);
         if(animator != null) 
         {
-            animator.SetFloat("MoveSpeed", moveDirection.magnitude * speed);
-            animator.SetBool("isHiding", IsHiding);
+            animator.SetFloat("Walking", moveDirection.magnitude * speed);
         }
     }
 

@@ -22,6 +22,10 @@ public class Human : MonoBehaviour
     [SerializeField] private float returnSpeed = 2f;
     [SerializeField] private float arriveDistance = 0.2f;
 
+    [Header("Aniamtion")]
+    [SerializeField] private Animator animator;
+    private Vector3 lastPosition;
+
     private HumanState state;
     private Renderer rend;
 
@@ -60,6 +64,7 @@ public class Human : MonoBehaviour
         if (state != null)
         {
             state.Update(this);
+            UpdateAnimation();
         }
     }
 
@@ -122,7 +127,17 @@ public class Human : MonoBehaviour
         player.Caught();
     }
 
-    // ไว้ดูสถานะด้วยตา: เขียว = Idle, แดง = Chase
+    private void UpdateAnimation()
+    {
+        if (animator == null || Time.deltaTime <= 0f) return;
+
+        Vector3 delta = transform.position - lastPosition;
+        delta.y = 0f;
+        animator.SetFloat("isChasing", delta.magnitude / Time.deltaTime);
+        lastPosition = transform.position;
+
+    }
+
     public void SetColor(Color color)
     {
         if (rend != null)
