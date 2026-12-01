@@ -12,7 +12,7 @@ public class Checkpoint : MonoBehaviour
 
     public bool IsUnlocked => unlocked;
 
-    // Observer: Level สมัครรับ event นี้
+
     public event Action OnCatReached;
 
     void Awake()

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.ComponentModel;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Singleton: มีตัวคุมเกมตัวเดียวต่อฉาก เรียกใช้ได้ทุกที่ด้วย GameManager.Instance
@@ -15,7 +16,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject levelCompletePanel;
 
     [Header("Next Level")]
-    [SerializeField] private string nextSceneName;   // เว้นว่าง = ด่านสุดท้าย
+    [SerializeField] private string nextSceneName;
+    [SerializeField] private string MainMenuSceneName = "MainMenu";
 
     private bool isGameOver;
     private bool isLevelComplete;
@@ -36,7 +38,6 @@ public class GameManager : MonoBehaviour
         SetPanel(gameOverPanel, false);
         SetPanel(levelCompletePanel, false);
 
-        // Observer: GameManager สมัครรับ event จาก Cat และ Level
         if (player != null)
         {
             player.OnCaught += GameOver;
@@ -92,7 +93,7 @@ public class GameManager : MonoBehaviour
 
         isGameOver = true;
         Debug.Log("Game Over");
-        Time.timeScale = 0f;   // หยุดเกม (Update ของ GameManager ยังทำงานอยู่)
+        Time.timeScale = 0f;   
         SetPanel(gameOverPanel, true);
     }
 
@@ -112,6 +113,15 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    public void LoadNextLevel()
+    {
+        LoadLevel(nextSceneName);
+    }
+
+    public void LoadMainMenu()
+    {
+        LoadLevel(MainMenuSceneName);
+    }
     public void LoadLevel(string sceneName)
     {
         if (string.IsNullOrEmpty(sceneName))

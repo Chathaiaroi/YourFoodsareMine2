@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Level1_test_Thira.unity
+    guid: 92f68d55564222b41920680b7d9aedaa
+  - enabled: 1
+    path: Assets/Scenes/Level2_city.unity
+    guid: bc1bb550e9ba3884c903169a5b6f3625
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
