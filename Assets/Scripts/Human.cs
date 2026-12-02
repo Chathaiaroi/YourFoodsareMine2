@@ -55,6 +55,9 @@ public class Human : MonoBehaviour
             Debug.LogWarning("Human: ยังไม่ได้ลาก Cat ใส่ช่อง Cat ใน Inspector");
         }
         ChangeState(new IdleState());
+
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+        lastPosition = transform.position;
     }
 
     void Update()
@@ -133,7 +136,7 @@ public class Human : MonoBehaviour
 
         Vector3 delta = transform.position - lastPosition;
         delta.y = 0f;
-        animator.SetFloat("isChasing", delta.magnitude / Time.deltaTime);
+        animator.SetFloat("Speed", delta.magnitude / Time.deltaTime);
         lastPosition = transform.position;
 
     }
